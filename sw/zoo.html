@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rational Zoo</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:
+        linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+        url('https://images.unsplash.com/photo-1448375240586-882707db888b');
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    color:white;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+section{
+    display:none;
+    min-height:100vh;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:30px;
+    animation:fadeIn 0.8s ease;
+}
+
+.active{
+    display:flex;
+}
+
+.container{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(10px);
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    max-width:1000px;
+    width:90%;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:1.1rem;
+    line-height:1.6;
+}
+
+button{
+    margin-top:25px;
+    padding:14px 35px;
+    border:none;
+    border-radius:30px;
+    background:#4CAF50;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    background:#45a049;
+}
+
+.animals{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    width:100%;
+    margin-top:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.15);
+    border-radius:20px;
+    overflow:hidden;
+    cursor:pointer;
+    transition:0.4s;
+    backdrop-filter:blur(10px);
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.05);
+}
+
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.card h3{
+    padding:15px;
+}
+
+#animalImage{
+    width:300px;
+    max-width:100%;
+    border-radius:20px;
+    margin:20px 0;
+}
+
+.info{
+    text-align:left;
+    margin-top:20px;
+}
+
+.info p{
+    margin:10px 0;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:768px){
+    h1{
+        font-size:2rem;
+    }
+
+    .container{
+        padding:25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+
+<section id="welcome" class="active">
+    <div class="container">
+        <h1>🦁 Welcome to Rational Zoo!</h1>
+        <p>
+Prepare to meet the celebrities of the rationalism kingdom!
+            Some run fast, some climb trees, and some stare at you like you still owe them money.
+            Explore their habitats, diets, and fun facts by clicking Start.
+        </p>
+
+        <button onclick="showSection('selection')">Start</button>
+    </div>
+</section>
+
+
+<section id="selection">
+    <div class="container">
+        <h1>Choose an Animal</h1>
+
+        <div class="animals">
+
+            <div class="card" onclick="showAnimal('Tarzer')">
+                <img src="tarzer.jpg">
+                <h3>Tarzer</h3>
+            </div>
+
+            <div class="card" onclick="showAnimal('dwaft')">
+                <img src="dwaft.jpg">
+                <h3>Dwaft</h3>
+            </div>
+
+            <div class="card" onclick="showAnimal('monkeyden')">
+                <img src="face.png">
+                <h3>Monkeyden</h3>
+            </div>
+
+            <div class="card" onclick="showAnimal('giraffeyol')">
+                <img src="gira.jpg">
+                <h3>Giraffeyol</h3>
+            </div>
+
+            <div class="card" onclick="showAnimal('tiger')">
+    <img src="tiger.jpg">
+    <h3>tygar</h3>
+</div>
+
+        </div>
+    </div>
+</section>
+
+<section id="infoSection">
+    <div class="container">
+        <h1 id="animalName"></h1>
+
+        <img id="animalImage">
+
+        <div class="info">
+            <p><strong>Description:</strong> <span id="description"></span></p>
+            <p><strong>Habitat:</strong> <span id="habitat"></span></p>
+            <p><strong>Diet:</strong> <span id="diet"></span></p>
+            <p><strong>Fun Fact:</strong> <span id="fact"></span></p>
+        </div>
+
+        <button onclick="showSection('welcome')">
+            Return to Home
+        </button>
+    </div>
+</section>
+
+<script>
+
+const animals = {
+   Tarzer: {
+    name: "Tarzer",
+    image: "tarzer.jpg",
+    description: "The tarzer is a small primate known for its enormous eyes and incredible jumping ability.",
+    habitat: "Filipino faculty.",
+    diet: "Carnivore - eats insects, small reptiles, and birds.",
+    fact: "A tarzer's eyes are each about the same size as its brain."
+},
+
+dwaft:{
+    name:"Dwarfcardo",
+    image:"dwaft.jpg",
+    description:"The dwarfcardo known for its tiny size and cute appearance.",
+    habitat:"Grasslands, forests, anything green.",
+    diet:"Herbivore - eats hay, grass, vegetables, and pellets.",
+    fact:"dwarf is primarily refers to a mythical humanoid creature but to our zoo it's animal."
+    },
+
+    monkeyden:{
+        name:"Monkeyden",
+        image:"face.png",
+        description:"Monkeys are intelligent and social animals that live in groups.",
+        habitat:"minsan sa bahay nila lian o kaya c5.",
+        diet:"Omnivore - eats fruits, insects, and plants.",
+        fact:"Monkeyden is the most smallest monkey."
+    },
+
+    giraffeyol:{
+        name:"Giraffeyol",
+        image:"gira.jpg",
+        description:"The giraffe is the tallest land animal on Earth, but unfortunately, Giraffeyol is the smallest land animal on Earth.",
+        habitat:"kung na saan 'yung mga 4'6 chinita girl.",
+        diet:"Herbivore - mainly eats leaves.",
+        fact:"A giraffeyol tongue can be about 50 cm long."
+    },
+
+    tiger:{
+    name:"Dady Tygar",
+    image:"tiger.jpg",
+    description:"The tygar is the largest species of wild cat and is known for its distinctive orange coat with black stripes.",
+    habitat:"Tondo.",
+    diet:"Carnivore - eats deer, wild boar, and other animals.",
+    fact:"Dady Tygar is the living evidence."
+}
+
+};
+
+function showSection(id){
+    document.querySelectorAll("section").forEach(section=>{
+        section.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+}
+
+function showAnimal(animal){
+    const data = animals[animal];
+
+    document.getElementById("animalName").textContent = data.name;
+    document.getElementById("animalImage").src = data.image;
+    document.getElementById("description").textContent = data.description;
+    document.getElementById("habitat").textContent = data.habitat;
+    document.getElementById("diet").textContent = data.diet;
+    document.getElementById("fact").textContent = data.fact;
+
+    showSection("infoSection");
+}
+
+</script>
+
+</body>
+</html>
